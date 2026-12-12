@@ -3,11 +3,11 @@
     "htaglib-src": {
       "flake": false,
       "locked": {
-        "lastModified": 1760368132,
-        "narHash": "sha256-FZk0OMK0hmbda6Hrn5XVJKNQyDLrhIE1GhnMw9FFXPY=",
+        "lastModified": 1797074069,
+        "narHash": "sha256-UbNXrXP1cR8uR65KcXt3C2DyifQ3vJmjSpi3KdsptqM=",
         "owner": "jecaro",
         "repo": "htaglib",
-        "rev": "13d5981afa57b52cda717e5f96028c27fa71da2a",
+        "rev": "0ebbeadc94337286dacd108acbf88f41a996ce2f",
         "type": "github"
       },
       "original": {
