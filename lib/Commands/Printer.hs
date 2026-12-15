@@ -1,3 +1,5 @@
+{-# LANGUAGE DerivingVia #-}
+
 module Commands.Printer
   ( Printer,
     printLine,
@@ -13,9 +15,10 @@ import Bluefin.IO qualified as Bluefin
 
 newtype Printer (es :: Bluefin.Effects) = MkPrinter
   {prPrintLineImpl :: forall e. Text -> Bluefin.Eff (e :& es) ()}
+  deriving (Bluefin.Handle) via Bluefin.OneWayCoercibleHandle Printer
 
-instance Bluefin.Handle Printer where
-  mapHandle MkPrinter {..} =
+instance (e :> es) => Bluefin.OneWayCoercible (Printer e) (Printer es) where
+  oneWayCoercibleImpl = Bluefin.oneWayCoercibleTrustMe $ \MkPrinter {..} ->
     MkPrinter {prPrintLineImpl = Bluefin.useImplUnder . prPrintLineImpl}
 
 printLine :: (e :> es) => Printer e -> Text -> Bluefin.Eff es ()
