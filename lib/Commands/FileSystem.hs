@@ -1,3 +1,4 @@
+{-# LANGUAGE DerivingVia #-}
 {-# LANGUAGE NoMonoLocalBinds #-}
 {-# LANGUAGE NoMonomorphismRestriction #-}
 
@@ -43,9 +44,10 @@ data FileSystem (es :: Bluefin.Effects) = MkFileSystem
       forall e.
       Path.Path Path.Abs Path.Dir -> Bluefin.Eff (e :& es) ()
   }
+  deriving (Bluefin.Handle) via Bluefin.OneWayCoercibleHandle FileSystem
 
-instance Bluefin.Handle FileSystem where
-  mapHandle MkFileSystem {..} =
+instance (e :> es) => Bluefin.OneWayCoercible (FileSystem e) (FileSystem es) where
+  oneWayCoercibleImpl = Bluefin.oneWayCoercibleTrustMe $ \MkFileSystem {..} ->
     MkFileSystem
       { fiDoesFileExistImpl = Bluefin.useImplUnder . fiDoesFileExistImpl,
         fiEnsureDirImpl = Bluefin.useImplUnder . fiEnsureDirImpl,
