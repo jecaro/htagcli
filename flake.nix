@@ -26,6 +26,11 @@
             htaglib = prev.haskell.lib.addExtraLibrary
               (hprev.callCabal2nix "htaglib" htaglib-src { })
               final.taglib;
+          } // prev.lib.optionalAttrs prev.stdenv.hostPlatform.isMusl {
+            # The musl cabal2nix depends on jemalloc, whose tests fail on musl:
+            # generate nix expressions with the glibc one instead
+            cabal2nix-unstable =
+              nixpkgs.legacyPackages.${prev.stdenv.buildPlatform.system}.haskellPackages.cabal2nix-unstable;
           };
         };
 
